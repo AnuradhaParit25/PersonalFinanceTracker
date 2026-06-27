@@ -1,0 +1,219 @@
+<app-page-header
+  title="Analytics"
+  subtitle="Track your financial insights visually">
+</app-page-header>
+
+<div class="filter-card">
+  <div class="filter-left">
+    <h3>Filter Analytics</h3>
+    <p>Select month and year to view specific financial records.</p>
+  </div>
+
+  <div class="filter-controls">
+    <select [(ngModel)]="selectedMonth">
+      <option *ngFor="let month of months" [value]="month.value">
+        {{ month.label }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="selectedYear">
+      <option *ngFor="let year of years" [value]="year">
+        {{ year === 'all' ? 'All Years' : year }}
+      </option>
+    </select>
+
+    <button class="filter-btn" (click)="applyFilter()">Apply</button>
+    <button class="reset-btn" (click)="resetFilter()">Reset</button>
+  </div>
+</div>
+
+<div *ngIf="isLoading" class="state-message">Loading analytics...</div>
+<div *ngIf="errorMessage" class="state-message error">{{ errorMessage }}</div>
+
+<div *ngIf="!isLoading && !errorMessage" class="analytics-container">
+
+  <div class="summary-grid">
+    <div class="summary-card balance">
+      <div class="card-label">Total Balance</div>
+      <div class="card-value">₹{{ totalBalance | number:'1.0-0' }}</div>
+      <div class="card-note">
+        {{ totalBalance >= 0 ? 'Healthy balance' : 'Expenses exceeded income' }}
+      </div>
+    </div>
+
+    <div class="summary-card income">
+      <div class="card-label">Total Income</div>
+      <div class="card-value">₹{{ totalIncome | number:'1.0-0' }}</div>
+      <div class="card-note">Filtered income</div>
+    </div>
+
+    <div class="summary-card expense">
+      <div class="card-label">Total Expense</div>
+      <div class="card-value">₹{{ totalExpense | number:'1.0-0' }}</div>
+      <div class="card-note">Filtered expenses</div>
+    </div>
+
+    <div class="summary-card savings">
+      <div class="card-label">Savings Rate</div>
+      <div class="card-value">{{ savingsRate | number:'1.0-1' }}%</div>
+      <div class="progress-track">
+        <div
+          class="progress-fill"
+          [style.width.%]="savingsRate > 0 ? savingsRate : 0">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="section-title">Category Expenses</div>
+
+      <div class="donut-wrapper">
+        <div class="donut-chart" [style.background]="categoryChartGradient">
+          <div class="donut-center">
+            <span>Total</span>
+            <strong>₹{{ totalCategoryExpense | number:'1.0-0' }}</strong>
+          </div>
+        </div>
+
+        <div class="legend">
+          <div *ngFor="let item of categoryExpenses; let i = index" class="legend-item">
+            <div class="legend-left">
+              <span
+                class="legend-color"
+                [style.background]="chartColors[i % chartColors.length]">
+              </span>
+              <span class="legend-name">{{ item.category }}</span>
+            </div>
+
+            <div class="legend-right">
+              ₹{{ item.amount | number:'1.0-0' }}
+              <span class="percent">
+                ({{ getCategoryPercentage(item.amount) | number:'1.0-0' }}%)
+              </span>
+            </div>
+          </div>
+
+          <div *ngIf="categoryExpenses.length === 0" class="empty-text">
+            No category expense data found.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <div class="section-title">Monthly Overview</div>
+
+      <div class="bar-chart">
+        <div class="bar-group" *ngFor="let item of monthlyOverview">
+          <div class="bars">
+            <div
+              class="bar income-bar"
+              [style.height.%]="getBarHeight(item.income)">
+            </div>
+
+            <div
+              class="bar expense-bar"
+              [style.height.%]="getBarHeight(item.expense)">
+            </div>
+          </div>
+
+          <div class="bar-label">{{ formatMonth(item.month) }}</div>
+        </div>
+      </div>
+
+      <div *ngIf="monthlyOverview.length === 0" class="empty-text">
+        No monthly data found.
+      </div>
+
+      <div class="chart-legend">
+        <span><i class="dot income-dot"></i> Income</span>
+        <span><i class="dot expense-dot"></i> Expense</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="extra-grid">
+    <div class="chart-card">
+      <div class="section-title">Expense Breakdown</div>
+
+      <div *ngFor="let item of categoryExpenses; let i = index" class="breakdown-row">
+        <div class="breakdown-header">
+          <div class="breakdown-name">
+            <span
+              class="legend-color"
+              [style.background]="chartColors[i % chartColors.length]">
+            </span>
+            {{ item.category }}
+          </div>
+
+          <div class="breakdown-value">₹{{ item.amount | number:'1.0-0' }}</div>
+        </div>
+
+        <div class="breakdown-track">
+          <div
+            class="breakdown-fill"
+            [style.width.%]="getExpenseWidth(item.amount)"
+            [style.background]="chartColors[i % chartColors.length]">
+          </div>
+        </div>
+      </div>
+
+      <div *ngIf="categoryExpenses.length === 0" class="empty-text">
+        No expense breakdown found.
+      </div>
+    </div>
+
+    <div class="chart-card insights-card">
+      <div class="section-title">Quick Insights</div>
+
+      <div class="insight-box">
+        <div class="insight-label">Top Spending Category</div>
+        <div class="insight-value">{{ getTopCategory()?.category || 'N/A' }}</div>
+        <div class="insight-subtext">
+          ₹{{ getTopCategory()?.amount || 0 | number:'1.0-0' }}
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">Net Savings</div>
+        <div class="insight-value">₹{{ totalBalance | number:'1.0-0' }}</div>
+        <div class="insight-subtext">
+          {{ totalBalance >= 0 ? 'You are saving money' : 'You need to reduce expenses' }}
+        </div>
+      </div>
+
+      <div class="insight-box">
+        <div class="insight-label">Expense Ratio</div>
+        <div class="insight-value">
+          {{ totalIncome ? ((totalExpense / totalIncome) * 100) : 0 | number:'1.0-1' }}%
+        </div>
+        <div class="insight-subtext">Expense compared to income</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="section-title">Monthly Net Balance</div>
+
+    <div class="net-grid">
+      <div class="net-card" *ngFor="let item of monthlyOverview">
+        <div class="net-month">{{ formatMonth(item.month) }}</div>
+
+        <div class="net-values">
+          <div>Income: <strong>₹{{ item.income | number:'1.0-0' }}</strong></div>
+          <div>Expense: <strong>₹{{ item.expense | number:'1.0-0' }}</strong></div>
+        </div>
+
+        <div class="net-balance" [class.negative]="getMonthBalance(item) < 0">
+          Net: ₹{{ getMonthBalance(item) | number:'1.0-0' }}
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="monthlyOverview.length === 0" class="empty-text">
+      No net balance data found.
+    </div>
+  </div>
+</div>

@@ -1,0 +1,10 @@
+﻿using System.Threading.Tasks;
+
+namespace PersonalFinanceTracker.Services.Interfaces
+{
+    public interface IEmailService
+    {
+        Task SendEmailAsync(string toEmail, string subject, string message);
+        Task SendExpEmailAsync(string toEmail, string subject, string message);
+    }
+}

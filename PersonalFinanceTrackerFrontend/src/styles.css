@@ -1,0 +1,236 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* LIGHT MODE DEFAULT */
+body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* DARK MODE BODY */
+body.dark-theme {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* WHOLE APP CONTAINERS */
+body.dark-theme app-root,
+body.dark-theme router-outlet,
+body.dark-theme .app-container,
+body.dark-theme .layout,
+body.dark-theme .dashboard-layout,
+body.dark-theme .dashboard-container,
+body.dark-theme .main,
+body.dark-theme .main-content,
+body.dark-theme .content,
+body.dark-theme .page-content,
+body.dark-theme .dashboard-content,
+body.dark-theme .settings-wrapper,
+body.dark-theme .analytics-wrapper,
+body.dark-theme .transactions-wrapper,
+body.dark-theme .overview-wrapper {
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+/* SIDEBAR */
+body.dark-theme .sidebar {
+  background: linear-gradient(180deg, #020617, #0f172a) !important;
+  border-right: 1px solid #1e293b !important;
+}
+
+body.dark-theme .sidebar h1,
+body.dark-theme .sidebar h2,
+body.dark-theme .sidebar h3,
+body.dark-theme .sidebar p,
+body.dark-theme .sidebar span,
+body.dark-theme .sidebar a,
+body.dark-theme .logo,
+body.dark-theme .brand-name,
+body.dark-theme .user-info,
+body.dark-theme .user-name,
+body.dark-theme .user-email {
+  color: #f8fafc !important;
+}
+
+body.dark-theme .sidebar a.active,
+body.dark-theme .sidebar .active,
+body.dark-theme .nav-link.active {
+  background: #1e293b !important;
+  color: #ffffff !important;
+}
+
+/* TOPBAR / HEADER */
+body.dark-theme .topbar,
+body.dark-theme .header,
+body.dark-theme .page-header {
+  background: transparent !important;
+  color: #f8fafc !important;
+}
+
+body.dark-theme .page-header h1,
+body.dark-theme .page-header h2,
+body.dark-theme .page-header h3,
+body.dark-theme .topbar h1,
+body.dark-theme .topbar h2,
+body.dark-theme .topbar h3,
+body.dark-theme .header h1,
+body.dark-theme .header h2,
+body.dark-theme .header h3 {
+  color: #f8fafc !important;
+}
+
+body.dark-theme .page-header p,
+body.dark-theme .topbar p,
+body.dark-theme .header p,
+body.dark-theme .subtitle {
+  color: #cbd5e1 !important;
+}
+
+/* CARDS */
+body.dark-theme .card,
+body.dark-theme .settings-card,
+body.dark-theme .dashboard-card,
+body.dark-theme .stat-card,
+body.dark-theme .chart-card,
+body.dark-theme .analytics-card,
+body.dark-theme .transaction-card {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  box-shadow: none !important;
+  color: #f8fafc !important;
+}
+
+/* CARD TEXT */
+body.dark-theme .card h1,
+body.dark-theme .card h2,
+body.dark-theme .card h3,
+body.dark-theme .card h4,
+body.dark-theme .settings-card h1,
+body.dark-theme .settings-card h2,
+body.dark-theme .settings-card h3,
+body.dark-theme .settings-card h4,
+body.dark-theme .dashboard-card h1,
+body.dark-theme .dashboard-card h2,
+body.dark-theme .dashboard-card h3,
+body.dark-theme .dashboard-card h4,
+body.dark-theme .stat-card h1,
+body.dark-theme .stat-card h2,
+body.dark-theme .stat-card h3,
+body.dark-theme .chart-card h1,
+body.dark-theme .chart-card h2,
+body.dark-theme .chart-card h3 {
+  color: #f8fafc !important;
+}
+
+body.dark-theme .card p,
+body.dark-theme .card span,
+body.dark-theme .settings-card p,
+body.dark-theme .settings-card span,
+body.dark-theme .dashboard-card p,
+body.dark-theme .dashboard-card span,
+body.dark-theme .stat-card p,
+body.dark-theme .stat-card span,
+body.dark-theme .chart-card p,
+body.dark-theme .chart-card span {
+  color: #cbd5e1 !important;
+}
+
+/* SETTINGS ROWS */
+body.dark-theme .setting-row {
+  border-top: 1px solid #334155 !important;
+}
+
+body.dark-theme .setting-text h4 {
+  color: #f8fafc !important;
+}
+
+body.dark-theme .setting-text span {
+  color: #cbd5e1 !important;
+}
+
+/* TOGGLE */
+body.dark-theme .slider {
+  background-color: #475569 !important;
+}
+
+body.dark-theme .switch input:checked + .slider {
+  background-color: #3b82f6 !important;
+}
+
+/* BUTTONS */
+body.dark-theme button,
+body.dark-theme .btn,
+body.dark-theme .save-btn,
+body.dark-theme .logout-btn {
+  color: #ffffff !important;
+}
+
+body.dark-theme .save-row button,
+body.dark-theme .btn-primary,
+body.dark-theme .save-btn {
+  background: #3b82f6 !important;
+  border: none !important;
+}
+
+body.dark-theme .save-row button:hover,
+body.dark-theme .btn-primary:hover,
+body.dark-theme .save-btn:hover {
+  background: #2563eb !important;
+}
+
+/* INPUTS */
+body.dark-theme input,
+body.dark-theme select,
+body.dark-theme textarea {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+}
+
+body.dark-theme input::placeholder,
+body.dark-theme textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* TABLES */
+body.dark-theme table {
+  background: #1e293b !important;
+  color: #f8fafc !important;
+}
+
+body.dark-theme th,
+body.dark-theme td {
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+/* LINKS */
+body.dark-theme a {
+  color: #cbd5e1 !important;
+}
+
+/* CHART AREA IF USING CUSTOM BLOCKS */
+body.dark-theme .chart-container,
+body.dark-theme .chart-wrapper,
+body.dark-theme .bar-chart,
+body.dark-theme .pie-chart,
+body.dark-theme .analytics-grid {
+  background: transparent !important;
+  color: #f8fafc !important;
+}

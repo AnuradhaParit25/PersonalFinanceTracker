@@ -1,0 +1,79 @@
+<div class="overview-page">
+  <app-page-header
+    title="Overview"
+    subtitle="Welcome to your personal finance dashboard">
+  </app-page-header>
+
+  <div *ngIf="isLoading" class="state-message">Loading overview...</div>
+  <div *ngIf="errorMessage" class="state-message error">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && !errorMessage" class="overview-container">
+
+  <div class="stats-grid">
+    <div class="stat-card balance">
+      <div class="stat-title">Total Balance</div>
+      <div class="stat-value">₹{{ totalBalance | number:'1.0-0' }}</div>
+      <div class="stat-note">
+        {{ totalBalance >= 0 ? 'Your finances are on track' : 'Expenses are higher than income' }}
+      </div>
+    </div>
+
+    <div class="stat-card income">
+      <div class="stat-title">Total Income</div>
+      <div class="stat-value">₹{{ totalIncome | number:'1.0-0' }}</div>
+      <div class="stat-note">All recorded income</div>
+    </div>
+
+    <div class="stat-card expense">
+      <div class="stat-title">Total Expense</div>
+      <div class="stat-value">₹{{ totalExpense | number:'1.0-0' }}</div>
+      <div class="stat-note">All recorded expenses</div>
+    </div>
+
+    <div class="stat-card category">
+      <div class="stat-title">Top Expense Category</div>
+      <div class="stat-value">{{ topCategory }}</div>
+      <div class="stat-note">Highest spending category</div>
+    </div>
+  </div>
+
+  <div class="overview-grid">
+    <div class="panel-card">
+      <h3>Current Snapshot</h3>
+
+      <div class="snapshot-row">
+        <span>This Month Income</span>
+        <strong>₹{{ monthlyIncome | number:'1.0-0' }}</strong>
+      </div>
+
+      <div class="snapshot-row">
+        <span>This Month Expense</span>
+        <strong>₹{{ monthlyExpense | number:'1.0-0' }}</strong>
+      </div>
+
+      <div class="snapshot-row highlight">
+        <span>This Month Savings</span>
+        <strong>₹{{ (monthlyIncome - monthlyExpense) | number:'1.0-0' }}</strong>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h3>Financial Health</h3>
+
+      <div class="health-box">
+        <div class="health-label">Savings Status</div>
+        <div class="health-value" [class.negative]="totalBalance < 0">
+          {{ totalBalance >= 0 ? 'Good' : 'Needs Attention' }}
+        </div>
+      </div>
+
+      <div class="health-box">
+        <div class="health-label">Expense Ratio</div>
+        <div class="health-value">
+          {{ totalIncome ? ((totalExpense / totalIncome) * 100) : 0 | number:'1.0-1' }}%
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

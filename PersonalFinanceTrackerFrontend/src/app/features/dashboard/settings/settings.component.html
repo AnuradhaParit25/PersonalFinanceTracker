@@ -1,0 +1,66 @@
+<app-page-header
+  title="Settings"
+  subtitle="Manage your account preferences and app settings.">
+</app-page-header>
+
+<div class="settings-wrapper">
+  <div class="settings-card">
+    <h3>Appearance</h3>
+    <p>Customize how the app looks on your device.</p>
+
+    <div class="setting-row">
+      <div class="setting-text">
+        <h4>Dark Mode</h4>
+        <span>Switch between light and dark themes.</span>
+      </div>
+
+      <label class="switch">
+        <input
+          type="checkbox"
+          [(ngModel)]="settings.darkMode"
+          (change)="onDarkModeChange()" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="settings-card">
+    <h3>Notifications</h3>
+    <p>Configure how you receive alerts.</p>
+
+    <div class="setting-row">
+      <div class="setting-text">
+        <h4>Email Alerts</h4>
+        <span>Receive daily summaries of your expenses.</span>
+      </div>
+
+      <label class="switch">
+        <input
+          type="checkbox"
+          [(ngModel)]="settings.emailAlerts" />
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-row">
+      <div class="setting-text">
+        <h4>Budget Warnings</h4>
+        <span>Get notified when you exceed category budgets.</span>
+      </div>
+
+      <label class="switch">
+        <input
+          type="checkbox"
+          [(ngModel)]="settings.budgetWarnings" />
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <div class="save-row">
+    <span class="success-message" *ngIf="saveMessage">{{ saveMessage }}</span>
+    <button (click)="save()" [disabled]="isSaving">
+      {{ isSaving ? 'Saving...' : 'Save Changes' }}
+    </button>
+  </div>
+</div>

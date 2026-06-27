@@ -1,0 +1,191 @@
+<div class="app-shell">
+  <aside class="side-nav">
+    <div class="brand">
+      <div class="brand-mark">Rs</div>
+      <div>
+        <h1>FinTrack Pro</h1>
+        <span>Finance workspace</span>
+      </div>
+    </div>
+
+    <nav aria-label="Application preview">
+      <a class="active" href="#overview">Overview</a>
+      <a href="#transactions">Transactions</a>
+      <a href="#budgets">Budgets</a>
+      <a href="#insights">Insights</a>
+    </nav>
+
+    <div class="account-card">
+      <span>Guest mode</span>
+      <strong>Preview account</strong>
+      <a routerLink="/login">Sign in to sync</a>
+    </div>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">Personal Finance Tracker</span>
+        <h2>Money dashboard</h2>
+      </div>
+
+      <div class="topbar-actions">
+        <a routerLink="/login" class="ghost-button">Login</a>
+        <a routerLink="/register" class="primary-button">Create account</a>
+      </div>
+    </header>
+
+    <section class="summary-grid" id="overview" aria-label="Financial summary">
+      <article class="summary-card balance">
+        <span>Total balance</span>
+        <strong>Rs 84,250</strong>
+        <small>+12.4% from last month</small>
+      </article>
+
+      <article class="summary-card income">
+        <span>Income</span>
+        <strong>Rs 1,25,000</strong>
+        <small>Salary and freelance income</small>
+      </article>
+
+      <article class="summary-card expense">
+        <span>Expenses</span>
+        <strong>Rs 40,750</strong>
+        <small>67% of monthly budget left</small>
+      </article>
+
+      <article class="summary-card savings">
+        <span>Savings goal</span>
+        <strong>72%</strong>
+        <small>Rs 18,000 remaining</small>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel cashflow-panel">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Cashflow</span>
+            <h3>Monthly movement</h3>
+          </div>
+          <button type="button">Export</button>
+        </div>
+
+        <div class="chart-bars" aria-label="Monthly cashflow chart">
+          <div style="--income: 72%; --expense: 34%"><span>Jan</span></div>
+          <div style="--income: 60%; --expense: 42%"><span>Feb</span></div>
+          <div style="--income: 80%; --expense: 39%"><span>Mar</span></div>
+          <div style="--income: 68%; --expense: 48%"><span>Apr</span></div>
+          <div style="--income: 88%; --expense: 44%"><span>May</span></div>
+          <div style="--income: 76%; --expense: 31%"><span>Jun</span></div>
+        </div>
+
+        <div class="legend">
+          <span><i class="income-dot"></i> Income</span>
+          <span><i class="expense-dot"></i> Expense</span>
+        </div>
+      </article>
+
+      <article class="panel quick-actions">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Actions</span>
+            <h3>Quick entry</h3>
+          </div>
+        </div>
+
+        <button type="button">+ Add income</button>
+        <button type="button">- Add expense</button>
+        <button type="button">Set budget</button>
+        <button type="button">Open report</button>
+      </article>
+
+      <article class="panel transactions-panel" id="transactions">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Recent</span>
+            <h3>Transactions</h3>
+          </div>
+          <a routerLink="/login">View all</a>
+        </div>
+
+        <div class="transaction-list">
+          <div class="transaction-item">
+            <span class="category food">Food</span>
+            <div>
+              <strong>Grocery Market</strong>
+              <small>Today, 10:20 AM</small>
+            </div>
+            <b class="negative">-Rs 2,450</b>
+          </div>
+
+          <div class="transaction-item">
+            <span class="category salary">Pay</span>
+            <div>
+              <strong>Monthly Salary</strong>
+              <small>Jun 25, 2026</small>
+            </div>
+            <b class="positive">+Rs 95,000</b>
+          </div>
+
+          <div class="transaction-item">
+            <span class="category travel">Ride</span>
+            <div>
+              <strong>Metro Recharge</strong>
+              <small>Jun 24, 2026</small>
+            </div>
+            <b class="negative">-Rs 600</b>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel budgets-panel" id="budgets">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Budgets</span>
+            <h3>Spending limits</h3>
+          </div>
+        </div>
+
+        <div class="budget-row">
+          <div>
+            <strong>Food and dining</strong>
+            <span>Rs 9,800 of Rs 15,000</span>
+          </div>
+          <progress value="65" max="100"></progress>
+        </div>
+
+        <div class="budget-row">
+          <div>
+            <strong>Transport</strong>
+            <span>Rs 4,100 of Rs 8,000</span>
+          </div>
+          <progress value="51" max="100"></progress>
+        </div>
+
+        <div class="budget-row">
+          <div>
+            <strong>Shopping</strong>
+            <span>Rs 6,750 of Rs 7,500</span>
+          </div>
+          <progress value="90" max="100"></progress>
+        </div>
+      </article>
+
+      <article class="panel insight-panel" id="insights">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">Assistant</span>
+            <h3>Smart insight</h3>
+          </div>
+        </div>
+
+        <p>
+          Shopping is close to its limit. Move Rs 2,000 from entertainment or pause
+          non-essential purchases for the rest of the week.
+        </p>
+        <a routerLink="/register" class="primary-button">Start tracking</a>
+      </article>
+    </section>
+  </main>
+</div>

@@ -1,0 +1,31 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 36px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.page-header p {
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.header-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.header-btn:hover {
+  background: #1d4ed8;
+}

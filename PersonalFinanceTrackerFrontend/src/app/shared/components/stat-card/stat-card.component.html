@@ -1,0 +1,11 @@
+<div class="stat-card">
+  <div class="top-row">
+    <h3>{{ title }}</h3>
+    <span class="icon" [ngClass]="type">
+      {{ type === 'income' ? '↗' : type === 'expense' ? '↘' : '◧' }}
+    </span>
+  </div>
+
+  <h2 [ngClass]="type">{{ amount }}</h2>
+  <p>{{ subtitle }}</p>
+</div>

@@ -1,0 +1,77 @@
+<button class="chat-toggle" (click)="toggleChat()" [class.active]="isOpen">
+  <span *ngIf="!isOpen">🤖</span>
+  <span *ngIf="isOpen">×</span>
+</button>
+
+<div class="chat-box" *ngIf="isOpen">
+  <div class="chat-header">
+    <div class="assistant-avatar">
+      <span>AI</span>
+    </div>
+
+    <div class="header-text">
+      <h3>FinTrack Assistant</h3>
+      <p><span class="online-dot"></span> Online • Finance Help</p>
+    </div>
+
+    <button type="button" class="close-btn" (click)="closeChat()">×</button>
+  </div>
+
+  <div class="chat-body">
+    <div class="welcome-card">
+      <div class="sparkle">✨</div>
+      <h4>Hello, I’m your Finance Assistant</h4>
+      <p>
+        Ask me about income, expenses, budget, analytics, reports, alerts, or
+        savings tips.
+      </p>
+    </div>
+
+    <div
+      *ngFor="let msg of messages"
+      class="message-row"
+      [ngClass]="msg.sender">
+
+      <div class="bubble-avatar" *ngIf="msg.sender === 'bot'">AI</div>
+
+      <div class="message">
+        <p>{{ msg.text }}</p>
+        <span>{{ msg.time }}</span>
+      </div>
+    </div>
+
+    <div class="typing-card" *ngIf="isTyping">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+
+  <div class="quick-replies">
+    <button
+      type="button"
+      *ngFor="let reply of quickReplies"
+      (click)="sendQuickReply(reply)">
+      {{ reply }}
+    </button>
+  </div>
+
+  <div class="chat-input">
+    <div class="input-wrap">
+      <span>💬</span>
+
+      <input
+        type="text"
+        [(ngModel)]="userInput"
+        placeholder="Ask your finance question..."
+        (keyup.enter)="sendMessage()" />
+    </div>
+
+    <button
+      type="button"
+      class="send-btn"
+      (click)="sendMessage()">
+      ➤
+    </button>
+  </div>
+</div>
